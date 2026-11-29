@@ -5,6 +5,3 @@ git branch -M main
 git remote add origin https://github.com/<Vika5995>/<
 Vika5995.github.io>.git
 git push -u origin main
-theme: работа с файлами
-title: Удобства и комфорт
-description: Игры, программы, занятия!
