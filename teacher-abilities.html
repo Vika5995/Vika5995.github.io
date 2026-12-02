@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Профессия — учитель: Педагогические способности</title>
+<style>
+  :root{
+    --bg1:#1e3c72; --bg2:#2a5298; --accent:#ffd166; --accent2:#06d6a0;
+    --card:rgba(255,255,255,0.12); --text:#ffffff; --muted:#dfe6ff;
+    --correct:#06d6a0; --wrong:#ef476f;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{height:100%;}
+  body{
+    font-family:'Segoe UI',Tahoma,Arial,sans-serif;
+    color:var(--text);
+    background:linear-gradient(135deg,var(--bg1),var(--bg2));
+    background-size:400% 400%;
+    animation:bgShift 18s ease infinite;
+    min-height:100vh;
+    padding:16px;
+    transition:background .6s;
+  }
+  @keyframes bgShift{
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+  }
+  body.bg-space{background:radial-gradient(circle at 20% 20%, #2b1055, #7597de);background-size:200% 200%;animation:bgShift 22s ease infinite;}
+  body.bg-forest{background:linear-gradient(135deg,#134e5e,#71b280);background-size:400% 400%;animation:bgShift 20s ease infinite;}
+  body.bg-sunset{background:linear-gradient(135deg,#ff512f,#dd2476);background-size:400% 400%;animation:bgShift 16s ease infinite;}
+  body.bg-custom{background-size:cover;background-position:center;animation:none;}
+
+  .app{max-width:960px;margin:0 auto;position:relative;}
+  header.top{
+    display:flex;justify-content:space-between;align-items:center;
+    flex-wrap:wrap;gap:8px;margin-bottom:12px;
+  }
+  .brand{font-weight:700;font-size:1.05rem;letter-spacing:.3px;}
+  .brand small{display:block;font-weight:400;font-size:.72rem;color:var(--muted);}
+  .score{
+    background:var(--card);backdrop-filter:blur(6px);
+    padding:6px 14px;border-radius:30px;font-size:.85rem;border:1px solid rgba(255,255,255,.25);
+  }
+  .score b{color:var(--accent);}
+
+  nav.menu{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;}
+  nav.menu button{
+    flex:1 1 auto;cursor:pointer;border:none;border-radius:14px;
+    padding:10px 12px;font-size:.82rem;font-weight:600;
+    color:#10233f;background:rgba(255,255,255,.85);
+    transition:transform .15s, box-shadow .3s, background .3s;
+    animation:pulseGlow 3s ease-in-out infinite;
+  }
+  nav.menu button:hover{transform:translateY(-2px) scale(1.03);}
+  nav.menu button.active{background:var(--accent);color:#10233f;box-shadow:0 0 18px var(--accent);}
+  @keyframes pulseGlow{
+    0%,100%{box-shadow:0 0 6px rgba(255,209,102,.3);}
+    50%{box-shadow:0 0 16px rgba(255,209,102,.85);}
+  }
+
+  .screen{display:none;animation:fadeIn .45s ease;}
+  .screen.active{display:block;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  .card{
+    background:var(--card);backdrop-filter:blur(8px);
+    border:1px solid rgba(255,255,255,.22);
+    border-radius:20px;padding:20px;margin-bottom:14px;
+    box-shadow:0 8px 32px rgba(0,0,0,.25);
+  }
+  h1{font-size:1.5rem;margin-bottom:8px;}
+  h2{font-size:1.15rem;margin-bottom:10px;color:var(--accent);}
+  p{margin-bottom:10px;line-height:1.55;color:var(--text);}
+  .muted{color:var(--muted);font-size:.9rem;}
+
+  .btn{
+    cursor:pointer;border:none;border-radius:14px;
+    padding:12px 18px;font-size:.95rem;font-weight:700;
+    color:#10233f;background:var(--accent);
+    transition:transform .15s, box-shadow .3s;
+    animation:pulseGlow 2.6s ease-in-out infinite;
+    margin:4px 4px 0 0;
+  }
+  .btn:hover{transform:translateY(-2px) scale(1.03);}
+  .btn.secondary{background:rgba(255,255,255,.85);}
+  .btn.ghost{background:transparent;color:var(--text);border:1px solid rgba(255,255,255,.5);animation:none;}
+  .btn.ghost:hover{background:rgba(255,255,255,.1);}
+
+  .hero-maxim{
+    display:flex;gap:12px;align-items:flex-start;
+    background:rgba(6,214,160,.15);
+    border:1px solid rgba(6,214,160,.5);
+    border-radius:16px;padding:12px 14px;margin:12px 0;
+  }
+  .hero-maxim .avatar{font-size:2rem;line-height:1;}
+  .hero-maxim .bubble{font-size:.92rem;line-height:1.45;}
+  .hero-maxim .bubble b{color:var(--accent2);}
+
+  .owl-box{
+    margin-top:12px;padding:12px 14px;border-radius:16px;
+    background:rgba(255,209,102,.18);
+    border:1px dashed var(--accent);
+    font-size:.9rem;line-height:1.45;
+    animation:fadeIn .4s ease;
+  }
+  .owl-box .owl-title{font-weight:700;color:var(--accent);margin-bottom:4px;}
+
+  .comp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:10px;}
+  .comp{
+    background:rgba(255,255,255,.1);border-radius:16px;padding:14px;
+    border-left:5px solid var(--accent);transition:transform .2s;
+  }
+  .comp:hover{transform:translateY(-3px);}
+  .comp h3{font-size:.98rem;margin-bottom:6px;color:var(--accent);}
+  .comp p{font-size:.85rem;margin:0;color:var(--muted);}
+
+  .qblock{margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.15);}
+  .qblock:last-child{border-bottom:none;}
+  .qtext{font-weight:600;margin-bottom:8px;}
+  .options{display:flex;flex-direction:column;gap:6px;}
+  .opt{
+    cursor:pointer;padding:9px 12px;border-radius:12px;
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);
+    transition:background .2s, transform .15s;font-size:.9rem;
+  }
+  .opt:hover{transform:translateX(3px);background:rgba(255,255,255,.2);}
+  .opt.chosen-correct{background:rgba(6,214,160,.35);border-color:var(--correct);}
+  .opt.chosen-wrong{background:rgba(239,71,111,.35);border-color:var(--wrong);}
+  .feedback{margin-top:8px;font-size:.86rem;line-height:1.4;padding:8px 10px;border-radius:10px;background:rgba(0,0,0,.2);}
+  .feedback.ok{color:var(--correct);}
+  .feedback.no{color:var(--wrong);}
+
+  textarea,input[type=text],input[type=file]{
+    width:100%;border-radius:12px;border:1px solid rgba(255,255,255,.35);
+    background:rgba(255,255,255,.1);color:var(--text);
+    padding:10px;font-family:inherit;font-size:.9rem;resize:vertical;
+  }
+  textarea::placeholder,input::placeholder{color:rgba(255,255,255,.6);}
+  .sample{
+    margin-top:8px;padding:10px 12px;border-radius:12px;
+    background:rgba(6,214,160,.15);border:1px solid rgba(6,214,160,.4);
+    font-size:.86rem;line-height:1.4;display:none;
+  }
+  .sample.show{display:block;animation:fadeIn .4s ease;}
+
+  .case-card{background:rgba(255,255,255,.08);border-radius:16px;padding:14px;margin-bottom:14px;border-left:5px solid var(--accent2);}
+  .case-card h3{font-size:.95rem;margin-bottom:6px;color:var(--accent2);}
+  .component-pick{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;}
+  .component-pick button{
+    cursor:pointer;border:1px solid rgba(255,255,255,.35);
+    background:rgba(255,255,255,.1);color:var(--text);
+    border-radius:10px;padding:6px 10px;font-size:.82rem;transition:all .2s;
+  }
+  .component-pick button:hover{background:rgba(255,255,255,.22);}
+  .component-pick button.picked{background:var(--accent);color:#10233f;border-color:var(--accent);}
+
+  .synq input{margin-bottom:8px;}
+  .synq label{display:block;font-size:.82rem;color:var(--muted);margin-bottom:3px;}
+
+  .checklist label{
+    display:flex;gap:8px;align-items:flex-start;
+    font-size:.88rem;margin-bottom:8px;cursor:pointer;line-height:1.35;
+  }
+  .checklist input{width:18px;height:18px;margin-top:2px;accent-color:var(--accent);}
+
+  .cert{
+    background:#fdf8e7;color:#10233f;border-radius:18px;padding:26px 20px;
+    text-align:center;border:6px double #d4a017;position:relative;
+  }
+  .cert h2{color:#b8860b;font-size:1.3rem;margin-bottom:6px;}
+  .cert .cert-name{font-size:1.4rem;font-weight:800;color:#10233f;margin:14px 0 4px;border-bottom:2px solid #d4a017;display:inline-block;padding-bottom:4px;}
+  .cert .cert-topic{font-size:1rem;color:#333;margin-bottom:10px;}
+  .cert .cert-date{font-size:.82rem;color:#666;margin-top:12px;}
+  .cert .stamp{font-size:2.4rem;margin-top:6px;}
+
+  .setting-row{margin-bottom:14px;}
+  .setting-row label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:5px;}
+  .bg-options{display:flex;flex-wrap:wrap;gap:8px;}
+  .bg-options button{
+    cursor:pointer;border:2px solid transparent;border-radius:12px;
+    width:70px;height:44px;font-size:.7rem;color:#fff;font-weight:600;
+    transition:transform .15s;
+  }
+  .bg-options button:hover{transform:scale(1.06);}
+  .bg-options button.selected{border-color:var(--accent);box-shadow:0 0 12px var(--accent);}
+  .bg-b1{background:linear-gradient(135deg,#1e3c72,#2a5298);}
+  .bg-b2{background:radial-gradient(circle at 30% 30%,#2b1055,#7597de);}
+  .bg-b3{background:linear-gradient(135deg,#134e5e,#71b280);}
+  .bg-b4{background:linear-gradient(135deg,#ff512f,#dd2476);}
+
+  footer.foot{text-align:center;font-size:.72rem;color:rgba(255,255,255,.55);margin-top:20px;}
+
+  .confetti{position:fixed;top:-10px;width:10px;height:14px;opacity:.9;z-index:9999;pointer-events:none;animation:fall linear forwards;}
+  @keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:0;}}
+
+  @media(max-width:600px){
+    h1{font-size:1.25rem;}
+    .card{padding:15px;}
+    nav.menu button{font-size:.75rem;padding:9px 8px;}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      🎓 Профессия — учитель
+      <small>Педагогические способности</small>
+    </div>
+    <div class="score">⭐ Очки: <b id="score">0</b></div>
+  </header>
+
+  <nav class="menu" id="menu">
+    <button data-screen="home" class="active">🏠 Главная</button>
+    <button data-screen="theory">📖 Теория</button>
+    <button data-screen="quiz">❓ Вопросы</button>
+    <button data-screen="think">🧩 Подумай</button>
+    <button data-screen="cases">🎯 Кейсы</button>
+    <button data-screen="result">🏆 Итог</button>
+    <button data-screen="cert">📜 Сертификат</button>
+    <button data-screen="settings">⚙️ Настройки</button>
+  </nav>
+
+  <!-- ГЛАВНАЯ -->
+  <section class="screen active" id="home">
+    <div class="card">
+      <h1>Наставник для виртуального ученика</h1>
+      <p class="muted">Центр цифровых образовательных технологий просит о помощи.</p>
+      <div class="hero-maxim">
+        <div class="avatar">🧑‍🎓</div>
+        <div class="bubble">
+          <b>Максим:</b> «Здравствуйте! Я учусь в виртуальной школе и готовлюсь стать учителем.
+          Но я запутался: говорят, что учителю нужны какие-то "педагогические способности".
+          А какие они бывают? И зачем они, если я и так хорошо знаю математику? Помогите разобраться!»
+        </div>
+      </div>
+      <p><b>Сквозная проблема:</b> почему учитель, который отлично знает свой предмет, не всегда может научить других? Какие способности превращают знание в понимание?</p>
+      <p><b>Гипотеза:</b> чтобы научить другого, недостаточно знать предмет — необходимо владеть особыми педагогическими способностями, и все они одинаково важны.</p>
+      <button class="btn" onclick="go('theory')">🚀 Начать</button>
+      <button class="btn secondary" onclick="go('cert')">📜 Получить сертификат</button>
+      <button class="btn ghost" onclick="go('settings')">⚙️ Настройки</button>
+    </div>
+  </section>
+
+  <!-- ТЕОРИЯ -->
+  <section class="screen" id="theory">
+    <div class="card">
+      <h1>📖 Структура педагогических способностей</h1>
+      <p><b>Педагогические способности</b> — это индивидуально-психологические особенности личности учителя, которые обеспечивают успешность его профессиональной деятельности. В структуре выделяют четыре основных компонента.</p>
+      <div class="comp-grid">
+        <div class="comp"><h3>🧱 Конструктивный</h3><p>Умение проектировать учебный процесс: отбирать содержание, планировать этапы урока, разрабатывать задания, предвидеть результаты.</p></div>
+        <div class="comp"><h3>💬 Коммуникативный</h3><p>Умение устанавливать контакт с учащимися, создавать атмосферу доверия, ясно объяснять, задавать вопросы, слушать и слышать.</p></div>
+        <div class="comp"><h3>🗂️ Организационный</h3><p>Умение управлять учебной деятельностью: организовывать работу класса, распределять время, поддерживать дисциплину, вовлекать в активность.</p></div>
+        <div class="comp"><h3>🔍 Исследовательский</h3><p>Умение анализировать свою деятельность, изучать особенности учащихся, находить причины трудностей, экспериментировать и делать выводы.</p></div>
+      </div>
+      <div class="hero-maxim" style="margin-top:16px;">
+        <div class="avatar">🧑‍🎓</div>
+        <div class="bubble"><b>Максим:</b> «Ага, кажется, я начинаю понимать! А можно проверить, правильно ли я усвоил?»</div>
+      </div>
+      <button class="btn" onclick="go('quiz')">❓ Проверить знания</button>
+    </div>
+  </section>
+
+  <!-- ВОПРОСЫ -->
+  <section class="screen" id="quiz">
+    <div class="card">
+      <h1>❓ Проверка понимания</h1>
+      <p class="muted">Помоги Максиму отличить верное от неверного и ответь на открытые вопросы.</p>
+
+      <h2>Верно / неверно</h2>
+      <div id="tfContainer"></div>
+
+      <h2 style="margin-top:20px;">Открытые вопросы</h2>
+      <div id="openContainer"></div>
+
+      <div class="hero-maxim">
+        <div class="avatar">🧑‍🎓</div>
+        <div class="bubble"><b>Максим:</b> «Спасибо! Теперь попробуй поразмышлять над сложными вопросами.»</div>
+      </div>
+      <button class="btn" onclick="go('think')">🧩 К размышлениям</button>
+    </div>
+  </section>
+
+  <!-- ПОДУМАЙ -->
+  <section class="screen" id="think">
+    <div class="card">
+      <h1>🧩 Размышляем и проверяем гипотезу</h1>
+      <div class="hero-maxim">
+        <div class="avatar">🧑‍🎓</div>
+        <div class="bubble"><b>Максим:</b> «Я слышал, что все компоненты одинаково важны. Но так ли это? Помогите разобраться!»</div>
+      </div>
+
+      <h2>Толстые и тонкие вопросы</h2>
+      <div class="qblock">
+        <div class="qtext">1. Сформулируй «тонкий» (однозначный) вопрос о педагогических способностях.</div>
+        <textarea rows="2" placeholder="Например: конструктивный компонент — это про планирование?"></textarea>
+        <button class="btn ghost" onclick="toggleSample(this,'Пример «тонкого» вопроса: «Конструктивный компонент — это про планирование урока?»')">👁 Показать образец</button>
+        <div class="sample"></div>
+      </div>
+      <div class="qblock">
+        <div class="qtext">2. Сформулируй «толстый» (требующий размышления) вопрос.</div>
+        <textarea rows="2" placeholder="Например: может ли учитель быть успешным без исследовательского компонента?"></textarea>
+        <button class="btn ghost" onclick="toggleSample(this,'Пример «толстого» вопроса: «Может ли учитель быть успешным, если у него развит только один компонент?»')">👁 Показать образец</button>
+        <div class="sample"></div>
+      </div>
+      <div class="qblock">
+        <div class="qtext">3. Может ли учитель быть успешным, если у него развит только один компонент? Приведи пример.</div>
+        <textarea rows="3" placeholder="Твой ответ..."></textarea>
+        <button class="btn ghost" onclick="toggleSample(this,'Нет. Например, учитель, который блестяще планирует урок (конструктивный компонент), но не умеет объяснять (коммуникативный), не сможет донести материал до учеников. Компоненты взаимосвязаны.')">👁 Показать образец</button>
+        <div class="sample"></div>
+      </div>
+
+      <h2 style="margin-top:16px;">Синквейн «Педагогические способности»</h2>
+      <div class="synq">
+        <label>1 существительное</label><input type="text" placeholder="Способности">
+        <label>2 прилагательных</label><input type="text" placeholder="Педагогические, важные">
+        <label>3 глагола</label><input type="text" placeholder="Развивать, применять, учить">
+        <label>Фраза из 4 слов</label><input type="text" placeholder="Помогают учителю учить других">
+        <label>Вывод (1 слово)</label><input type="text" placeholder="Профессионализм">
+      </div>
+
+      <div class="hero-maxim">
+        <div class="avatar">🧑‍🎓</div>
+        <div class="bubble"><b>Максим:</b> «Теперь давайте посмотрим на реальные ситуации из моей практики!»</div>
+      </div>
+      <button class="btn" onclick="go('cases')">🎯 К кейсам</button>
+    </div>
+  </section>
+
+  <!-- КЕЙСЫ -->
+  <section class="screen" id="cases">
+    <div class="card">
+      <h1>🎯 Анализ педагогических ситуаций</h1>
+      <p class="muted">Определи, какой компонент «работает» (или недостаточно развит) в каждой ситуации, и сделай вывод.</p>
+      <div id="casesContainer"></div>
+      <div class="hero-maxim">
+        <div class="avatar">🧑‍🎓</div>
+        <div class="bubble"><b>Максим:</b> «Спасибо за помощь! Кажется, я понял, какие способности мне нужно развивать!»</div>
+      </div>
+      <button class="btn" onclick="go('result')">🏆 К итогам</button>
+    </div>
+  </section>
+
+  <!-- ИТОГ -->
+  <section class="screen" id="result">
+    <div class="card">
+      <h1>🏆 Итог занятия</h1>
+      <p><b>Проблемный вопрос:</b> почему учитель, который отлично знает предмет, не всегда может научить других?</p>
+      <p><b>Вывод:</b> педагогические способности — это система взаимосвязанных компонентов: конструктивного, коммуникативного, организационного и исследовательского. Все они важны, но могут быть развиты в разной степени. Учитель должен стремиться к гармоничному развитию всех компонентов.</p>
+      <p class="muted">Гипотеза подтвердилась: знание предмета — необходимое, но недостаточное условие. Чтобы научить, нужны особые педагогические способности.</p>
+
+      <h2>Рефлексия «Свободный микрофон»</h2>
+      <div class="checklist">
+        <label><input type="checkbox"> Для меня самым важным открытием на занятии стало…</label>
+        <label><input type="checkbox"> Я задумался о…</label>
+        <label><input type="checkbox"> Я хочу развить в себе…</label>
+        <label><input type="checkbox"> Я понял, что педагогические способности — это…</label>
+      </div>
+
+      <div class="hero-maxim">
+        <div class="avatar">🧑‍🎓</div>
+        <div class="bubble"><b>Максим:</b> «Спасибо, наставники! Теперь я знаю, куда расти. А что бы вы посоветовали мне и себе?»</div>
+      </div>
+      <button class="btn" onclick="go('cert')">📜 Получить сертификат</button>
+      <button class="btn ghost" onclick="go('home')">🏠 На главную</button>
+    </div>
+  </section>
+
+  <!-- СЕРТИФИКАТ -->
+  <section class="screen" id="cert">
+    <div class="card">
+      <h1>📜 Сертификат наставника</h1>
+      <div class="setting-row">
+        <label>ФИ ученика</label>
+        <input type="text" id="certName" placeholder="Иванов Иван">
+      </div>
+      <div class="cert" id="certView">
+        <h2>🎓 СЕРТИФИКАТ</h2>
+        <p>настоящим подтверждается, что</p>
+        <div class="cert-name" id="certNameView">Иванов Иван</div>
+        <div class="cert-topic">успешно выступил(а) наставником виртуального ученика Максима<br>по теме «Профессия — учитель: Педагогические способности»</div>
+        <div class="stamp">🦉</div>
+        <div class="cert-date" id="certDate"></div>
+      </div>
+      <button class="btn" onclick="saveCert()">💾 Сохранить</button>
+      <button class="btn secondary" onclick="window.print()">🖨 Распечатать</button>
+    </div>
+  </section>
+
+  <!-- НАСТРОЙКИ -->
+  <section class="screen" id="settings">
+    <div class="card">
+      <h1>⚙️ Настройки</h1>
+      <div class="setting-row">
+        <label>Фон</label>
+        <div class="bg-options">
+          <button class="bg-b1 selected" onclick="setBg('',this)">Классика</button>
+          <button class="bg-b2" onclick="setBg('bg-space',this)">Космос</button>
+          <button class="bg-b3" onclick="setBg('bg-forest',this)">Лес</button>
+          <button class="bg-b4" onclick="setBg('bg-sunset',this)">Закат</button>
+        </div>
+      </div>
+      <div class="setting-row">
+        <label>Свой фон (загрузите картинку с компьютера)</label>
+        <input type="file" id="bgUpload" accept="image/*">
+        <p class="muted" style="margin-top:6px;font-size:.78rem;">
+          💡 Если хотите, чтобы фон появлялся сразу при открытии сайта без загрузки —
+          положите картинку рядом с HTML-файлом и назовите её <b>background.jpg</b>
+          (или <b>background.png</b>). Сайт подхватит её автоматически.
+        </p>
+        <button class="btn ghost" onclick="clearCustomBg()" style="margin-top:6px;">🗑 Убрать свой фон</button>
+      </div>
+      <div class="setting-row">
+        <label><input type="checkbox" id="bigFont"> Крупный шрифт</label>
+      </div>
+      <button class="btn ghost" onclick="resetProgress()">🔄 Сбросить прогресс</button>
+    </div>
+  </section>
+
+  <footer class="foot">Обучающий сайт • Работает офлайн • Ванильный HTML/CSS/JS</footer>
+</div>
+
+<script>
+/* ==================== КОНФИГ ==================== */
+const CONFIG = {
+  topic: "Профессия — учитель: Педагогические способности",
+  hero: {
+    name: "Сова",
+    emoji: "🦉",
+    phrases: {
+      greeting: "Привет! Я Сова — твой помощник. Если застрял — нажми «Подсказка от Совы».",
+      correct: ["Отлично! Ты на верном пути.", "Верно! Именно так.", "Молодец!"],
+      wrong: ["Не расстраивайся, попробуй ещё.", "Почти! Подумай внимательнее.", "Есть над чем поразмыслить."],
+      hints: {
+        tf: "Вспомни: конструктивный — про планирование, коммуникативный — про общение, организационный — про управление, исследовательский — про анализ.",
+        open: "Опирайся на текст теории и приводи пример из жизни.",
+        think: "Попробуй сначала уточнить понятие, потом задай вопрос «почему» или «может ли».",
+        case: "Спроси себя: что учитель делал не так? Какое умение отсутствовало?"
+      }
+    }
+  },
+  trueFalse: [
+    { q: "Конструктивный компонент связан с умением учителя общаться с учениками.", correct: false,
+      expl: "Неверно. Это коммуникативный компонент. Конструктивный — это проектирование учебного процесса." },
+    { q: "Учитель, который отлично знает свой предмет, автоматически обладает развитыми педагогическими способностями.", correct: false,
+      expl: "Неверно. Знание предмета необходимо, но недостаточно — нужны специальные педагогические способности." },
+    { q: "Организационный компонент включает умение управлять учебной деятельностью и поддерживать дисциплину.", correct: true,
+      expl: "Верно. Это и есть суть организационного компонента." },
+    { q: "Исследовательский компонент нужен учителю только для написания научных статей.", correct: false,
+      expl: "Неверно. Он нужен для анализа своей деятельности и поиска причин трудностей учащихся." },
+    { q: "Все четыре компонента педагогических способностей одинаково важны для успешной работы учителя.", correct: true,
+      expl: "Верно. Компоненты взаимосвязаны и дополняют друг друга." }
+  ],
+  openQuestions: [
+    { q: "Почему учитель, который отлично знает предмет, не всегда может научить других?",
+      sample: "Потому что знание предмета — это база, но чтобы научить, нужно уметь проектировать урок (конструктивный компонент), объяснять доступно (коммуникативный), организовывать работу класса (организационный) и анализировать, почему ученик не понял (исследовательский)." },
+    { q: "Какой компонент педагогических способностей, на ваш взгляд, самый сложный для развития? Почему?",
+      sample: "Мнения могут быть разными. Например, коммуникативный — потому что требует умения чувствовать аудиторию. Главное — аргументировать свою позицию." },
+    { q: "Какие из этих способностей есть у вас уже сейчас? А какие нужно развивать?",
+      sample: "Например: «Я умею хорошо объяснять (коммуникативный), но мне нужно учиться планировать время (конструктивный и организационный)»." }
+  ],
+  cases: [
+    { title: "Кейс 1. Учитель истории",
+      text: "Учитель подготовил интересный материал, но на уроке не смог уложиться в 45 минут: увлёкся рассказом, не заметил, что ученики устали, и не успел проверить, как они поняли тему. На следующем уроке выяснилось, что большинство учеников не усвоили материал.",
+      answer: "Организационный и конструктивный",
+      sample: "Проблема: недостаточно развит организационный компонент (не распределил время) и конструктивный (не спланировал этап проверки понимания). Вывод: учителю нужно развивать умение планировать урок по этапам и управлять временем." },
+    { title: "Кейс 2. Учитель математики",
+      text: "Учитель блестяще знает свой предмет, но на уроках говорит быстро и сложно, использует много терминов, не проверяет, понятно ли ученикам. Ученики боятся задавать вопросы, потому что «учитель всё равно объяснит ещё сложнее».",
+      answer: "Коммуникативный",
+      sample: "Проблема: недостаточно развит коммуникативный компонент. Учитель не умеет «переводить» сложное на язык, понятный ученику, и не создаёт атмосферу доверия. Вывод: развивать умение объяснять доступно и слушать учеников." },
+    { title: "Кейс 3. Учитель биологии",
+      text: "Учитель заметил, что ученики не выполняют домашние задания. Он провёл анонимный опрос, проанализировал работы, поговорил с классным руководителем. Оказалось, что задания слишком объёмные и не соответствуют уровню подготовки класса. Учитель пересмотрел систему домашних заданий.",
+      answer: "Исследовательский",
+      sample: "Проблема: здесь как раз работает исследовательский компонент — учитель проанализировал причины, собрал данные и сделал выводы. Вывод: развивать умение анализировать свою деятельность и находить причины трудностей." }
+  ]
+};
+
+/* ==================== СОСТОЯНИЕ ==================== */
+let score = 0;
+const state = { tfDone: {}, certName: "", bg: "", bigFont: false };
+
+/* ==================== НАВИГАЦИЯ ==================== */
+function go(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('#menu button').forEach(b=>b.classList.toggle('active', b.dataset.screen===id));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('#menu button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.screen)));
+
+/* ==================== ОЧКИ ==================== */
+function addScore(n){
+  score += n;
+  document.getElementById('score').textContent = score;
+  saveState();
+}
+
+/* ==================== ГЕРОЙ СОВА ==================== */
+function owlHint(type){
+  const box = document.createElement('div');
+  box.className = 'owl-box';
+  const hint = CONFIG.hero.phrases.hints[type] || "Подумай ещё немного!";
+  box.innerHTML = `<div class="owl-title">${CONFIG.hero.emoji} ${CONFIG.hero.name} подсказывает:</div>${hint}`;
+  return box;
+}
+
+/* ==================== РЕНДЕР ВОПРОСОВ ВЕРНО/НЕВЕРНО ==================== */
+function renderTF(){
+  const c = document.getElementById('tfContainer');
+  c.innerHTML = '';
+  CONFIG.trueFalse.forEach((item, i)=>{
+    const block = document.createElement('div');
+    block.className = 'qblock';
+    block.innerHTML = `<div class="qtext">${i+1}. ${item.q}</div>`;
+    const opts = document.createElement('div');
+    opts.className = 'options';
+    ['Верно','Неверно'].forEach((label, val)=>{
+      const b = document.createElement('div');
+      b.className = 'opt';
+      b.textContent = label;
+      b.onclick = ()=>{
+        if(state.tfDone[i]) return;
+        const isCorrect = (val===1) === item.correct;
+        b.classList.add(isCorrect ? 'chosen-correct' : 'chosen-wrong');
+        if(!isCorrect){
+          [...opts.children].forEach((o,idx)=>{ if((idx===1)===item.correct) o.classList.add('chosen-correct'); });
+        }
+        const fb = document.createElement('div');
+        fb.className = 'feedback ' + (isCorrect?'ok':'no');
+        fb.textContent = (isCorrect?'✅ Верно! ':'❌ Неверно. ') + item.expl;
+        block.appendChild(fb);
+        state.tfDone[i] = true;
+        if(isCorrect) addScore(10);
+        saveState();
+      };
+      opts.appendChild(b);
+    });
+    block.appendChild(opts);
+    const hintBtn = document.createElement('button');
+    hintBtn.className = 'btn ghost';
+    hintBtn.style.marginTop = '6px';
+    hintBtn.textContent = '🦉 Подсказка от Совы';
+    hintBtn.onclick = ()=>{
+      const old = block.querySelector('.owl-box');
+      if(old) old.remove();
+      block.appendChild(owlHint('tf'));
+    };
+    block.appendChild(hintBtn);
+    c.appendChild(block);
+  });
+}
+
+/* ==================== РЕНДЕР ОТКРЫТЫХ ВОПРОСОВ ==================== */
+function renderOpen(){
+  const c = document.getElementById('openContainer');
+  c.innerHTML = '';
+  CONFIG.openQuestions.forEach((item, i)=>{
+    const block = document.createElement('div');
+    block.className = 'qblock';
+    block.innerHTML = `<div class="qtext">${i+1}. ${item.q}</div>`;
+    const ta = document.createElement('textarea');
+    ta.rows = 3;
+    ta.placeholder = 'Твой ответ...';
+    block.appendChild(ta);
+    const btn = document.createElement('button');
+    btn.className = 'btn ghost';
+    btn.textContent = '👁 Показать образец';
+    btn.style.marginTop = '6px';
+    btn.onclick = ()=>{
+      let s = block.querySelector('.sample');
+      if(!s){ s = document.createElement('div'); s.className='sample'; block.appendChild(s); }
+      s.textContent = 'Образец: ' + item.sample;
+      s.classList.toggle('show');
+    };
+    block.appendChild(btn);
+    const hintBtn = document.createElement('button');
+    hintBtn.className = 'btn ghost';
+    hintBtn.style.marginTop = '6px';
+    hintBtn.textContent = '🦉 Подсказка от Совы';
+    hintBtn.onclick = ()=>{
+      const old = block.querySelector('.owl-box');
+      if(old) old.remove();
+      block.appendChild(owlHint('open'));
+    };
+    block.appendChild(hintBtn);
+    c.appendChild(block);
+  });
+}
+
+/* ==================== РЕНДЕР КЕЙСОВ ==================== */
+function renderCases(){
+  const c = document.getElementById('casesContainer');
+  c.innerHTML = '';
+  const comps = ['Конструктивный','Коммуникативный','Организационный','Исследовательский'];
+  CONFIG.cases.forEach((item, i)=>{
+    const block = document.createElement('div');
+    block.className = 'case-card';
+    block.innerHTML = `<h3>${item.title}</h3><p>${item.text}</p>`;
+    const pickLabel = document.createElement('div');
+    pickLabel.className = 'muted';
+    pickLabel.textContent = 'Какой компонент здесь работает (или недостаточно развит)?';
+    block.appendChild(pickLabel);
+    const pick = document.createElement('div');
+    pick.className = 'component-pick';
+    comps.forEach(comp=>{
+      const b = document.createElement('button');
+      b.textContent = comp;
+      b.onclick = ()=>{
+        [...pick.children].forEach(x=>x.classList.remove('picked'));
+        b.classList.add('picked');
+        b.dataset.picked = comp;
+      };
+      pick.appendChild(b);
+    });
+    block.appendChild(pick);
+    const ta = document.createElement('textarea');
+    ta.rows = 2;
+    ta.placeholder = 'Вывод: что нужно развивать учителю?';
+    ta.style.marginTop = '8px';
+    block.appendChild(ta);
+    const btn = document.createElement('button');
+    btn.className = 'btn ghost';
+    btn.textContent = '👁 Показать образец ответа';
+    btn.style.marginTop = '6px';
+    btn.onclick = ()=>{
+      let s = block.querySelector('.sample');
+      if(!s){ s = document.createElement('div'); s.className='sample'; block.appendChild(s); }
+      s.textContent = `Ключевой компонент: ${item.answer}. ${item.sample}`;
+      s.classList.toggle('show');
+    };
+    block.appendChild(btn);
+    const hintBtn = document.createElement('button');
+    hintBtn.className = 'btn ghost';
+    hintBtn.style.marginTop = '6px';
+    hintBtn.textContent = '🦉 Подсказка от Совы';
+    hintBtn.onclick = ()=>{
+      const old = block.querySelector('.owl-box');
+      if(old) old.remove();
+      block.appendChild(owlHint('case'));
+    };
+    block.appendChild(hintBtn);
+    c.appendChild(block);
+  });
+}
+
+/* ==================== СИНКВЕЙН / ОБРАЗЦЫ ==================== */
+function toggleSample(btn, text){
+  const block = btn.closest('.qblock');
+  let s = block.querySelector('.sample');
+  if(!s){ s = document.createElement('div'); s.className='sample'; block.appendChild(s); }
+  s.textContent = 'Образец: ' + text;
+  s.classList.toggle('show');
+}
+
+/* ==================== СЕРТИФИКАТ ==================== */
+function updateCert(){
+  const name = document.getElementById('certName').value.trim() || 'Иванов Иван';
+  document.getElementById('certNameView').textContent = name;
+  const d = new Date();
+  document.getElementById('certDate').textContent =
+    d.toLocaleDateString('ru-RU', {day:'numeric', month:'long', year:'numeric'});
+  state.certName = name;
+  saveState();
+}
+document.getElementById('certName').addEventListener('input', updateCert);
+
+function saveCert(){
+  updateCert();
+  alert('Сертификат готов! Используйте кнопку «Распечатать» или сделайте скриншот.');
+}
+
+/* ==================== НАСТРОЙКИ: ФОН ==================== */
+function setBg(cls, btn){
+  document.body.className = cls;
+  document.body.style.backgroundImage = '';
+  document.querySelectorAll('.bg-options button').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+  state.bg = cls;
+  // Ручной выбор готового фона отменяет кастомный
+  localStorage.removeItem('teacherCustomBg');
+  saveState();
+}
+
+document.getElementById('bgUpload').addEventListener('change', e=>{
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = ev=>{
+    document.body.className = 'bg-custom';
+    document.body.style.backgroundImage = `url(${ev.target.result})`;
+    document.querySelectorAll('.bg-options button').forEach(b=>b.classList.remove('selected'));
+    try{
+      localStorage.setItem('teacherCustomBg', ev.target.result);
+    }catch(err){
+      alert('Картинка слишком большая для сохранения в браузере. Уменьшите её размер (например, до 1–2 МБ).');
+    }
+    alert('Фон установлен! Он сохранится при следующем открытии сайта.');
+  };
+  reader.readAsDataURL(file);
+});
+
+function clearCustomBg(){
+  localStorage.removeItem('teacherCustomBg');
+  document.body.style.backgroundImage = '';
+  document.body.className = '';
+  document.querySelectorAll('.bg-options button').forEach(b=>b.classList.remove('selected'));
+  document.querySelector('.bg-b1').classList.add('selected');
+  alert('Свой фон убран. Вернулся стандартный.');
+}
+
+/* Автоподхват background.jpg / background.png из папки с HTML */
+function tryAutoBackground(){
+  if(localStorage.getItem('teacherCustomBg')) return; // пользователь уже выбрал свой
+  const candidates = ['background.jpg', 'background.png', 'background.jpeg', 'background.webp'];
+  candidates.forEach(name=>{
+    const img = new Image();
+    img.onload = ()=>{
+      if(!localStorage.getItem('teacherCustomBg')){
+        document.body.className = 'bg-custom';
+        document.body.style.backgroundImage = `url(${name})`;
+        document.querySelectorAll('.bg-options button').forEach(b=>b.classList.remove('selected'));
+      }
+    };
+    img.onerror = ()=>{};
+    img.src = name;
+  });
+}
+
+document.getElementById('bigFont').addEventListener('change', e=>{
+  document.body.style.fontSize = e.target.checked ? '118%' : '';
+  state.bigFont = e.target.checked;
+  saveState();
+});
+
+/* ==================== СБРОС / СОХРАНЕНИЕ ==================== */
+function resetProgress(){
+  if(!confirm('Сбросить прогресс?')) return;
+  score = 0;
+  state.tfDone = {};
+  document.getElementById('score').textContent = '0';
+  localStorage.removeItem('teacherAppState');
+  renderTF();
+  alert('Прогресс сброшен.');
+}
+
+function saveState(){
+  const data = {
+    score,
+    tfDone: state.tfDone,
+    certName: state.certName,
+    bg: state.bg,
+    bigFont: state.bigFont
+  };
+  localStorage.setItem('teacherAppState', JSON.stringify(data));
+}
+
+function loadState(){
+  const raw = localStorage.getItem('teacherAppState');
+  if(!raw) return;
+  try{
+    const d = JSON.parse(raw);
+    score = d.score || 0;
+    state.tfDone = d.tfDone || {};
+    state.certName = d.certName || '';
+    state.bigFont = d.bigFont || false;
+    document.getElementById('score').textContent = score;
+    if(d.certName) document.getElementById('certName').value = d.certName;
+    if(d.bigFont){ document.getElementById('bigFont').checked = true; document.body.style.fontSize='118%'; }
+    if(d.bg){
+      document.body.className = d.bg;
+      document.querySelectorAll('.bg-options button').forEach(b=>{
+        if(b.classList.contains('bg-'+d.bg.replace('bg-',''))) b.classList.add('selected');
+      });
+    }
+    // Восстановление загруженного пользователем фона
+    const customBg = localStorage.getItem('teacherCustomBg');
+    if(customBg){
+      document.body.className = 'bg-custom';
+      document.body.style.backgroundImage = `url(${customBg})`;
+    }
+  }catch(e){}
+}
+
+/* ==================== КОНФЕТТИ ==================== */
+function confetti(){
+  for(let i=0;i<40;i++){
+    const c = document.createElement('div');
+    c.className='confetti';
+    c.style.left = Math.random()*100+'vw';
+    c.style.background = ['#ffd166','#06d6a0','#ef476f','#118ab2','#fff'][Math.floor(Math.random()*5)];
+    c.style.animationDuration = (2+Math.random()*2)+'s';
+    c.style.animationDelay = Math.random()*0.5+'s';
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(), 4500);
+  }
+}
+
+/* ==================== ИНИЦИАЛИЗАЦИЯ ==================== */
+renderTF();
+renderOpen();
+renderCases();
+updateCert();
+loadState();
+tryAutoBackground();
+
+// приветствие Совы на главной
+document.getElementById('home').querySelector('.card').appendChild(owlHint('tf'));
+
+// конфетти при переходе на итог
+document.querySelector('[data-screen="result"]').addEventListener('click', ()=>confetti());
+</script>
+</body>
+</html>
